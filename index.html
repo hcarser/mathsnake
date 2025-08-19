@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Snake - Juego Educativo</title>
+    <!-- Importar nueva fuente de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <h1>Math Snake</h1>
+        
+        <div class="instructions">
+            <h2 style="color: var(--secondary-color);">Instrucciones:</h2>
+            <ul>
+                <li>Usa las teclas de flecha (↑ ↓ ← →) o los botones en pantalla para mover la serpiente.</li>
+                <li>Para comer la manzana, debes resolver correctamente el problema matemático que aparece.</li>
+                <li>Si tu respuesta es correcta, ¡la serpiente crecerá!</li>
+                <li>El juego termina si la serpiente choca consigo misma o con los bordes.</li>
+            </ul>
+            <p>¡Ejercita tu cerebro mientras te diviertes! Presiona <strong>Iniciar Juego</strong> para comenzar.</p>
+        </div>
+        
+        <div class="game-container">
+            <div class="score-container">Puntuación: <span id="score">0</span></div>
+            
+            <div class="math-problem" id="math-problem">
+                Presiona "Iniciar Juego" para comenzar
+            </div>
+            
+            <div style="position: relative; width: 100%; max-width: 600px;">
+                <canvas id="game-board" width="600" height="600"></canvas>
+                <div class="game-over" id="game-over">
+                    <div>¡Juego Terminado!</div>
+                    <div>Puntuación Final: <span id="final-score">0</span></div>
+                    <button class="restart-btn" id="restart-btn">Jugar de Nuevo</button>
+                </div>
+            </div>
+            
+            <button class="submit-btn" id="start-btn" style="margin-top: 20px;">Iniciar Juego</button>
+            
+            <div class="mobile-controls">
+                <button class="control-btn up-btn" id="up-btn">↑</button>
+                <button class="control-btn left-btn" id="left-btn">←</button>
+                <button class="control-btn right-btn" id="right-btn">→</button>
+                <button class="control-btn down-btn" id="down-btn">↓</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="math-modal">
+        <div class="modal-content">
+            <div class="modal-title">¡Resuelve para comer!</div>
+            <div class="modal-problem" id="modal-problem">2 + 2 = ?</div>
+            <div class="modal-controls">
+                <input type="number" class="answer-input" id="modal-answer-input" placeholder="Respuesta">
+                <button class="submit-btn" id="modal-submit-btn">Enviar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    
+</body>
+</html>
